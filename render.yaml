@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sol-system-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: BOT_API_KEY
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        sync: false
+      - key: CONFIG_FILE
+        value: /var/data/settings.json
+      - key: COOKIE_SECURE
+        value: "true"
